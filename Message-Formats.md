@@ -1,4 +1,3 @@
-# Message Formats #
 The following message formats are known but not necessarily parsed (implemented) yet.
 This page is useful when you want to support a type of event which is not implemented yet by the API, or if you just want to have an idea of what certain events look like in XMPP.
 
