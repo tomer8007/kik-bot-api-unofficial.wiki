@@ -260,7 +260,7 @@ _According to the code the request has succeded if one of the following nodes ar
 
 **Events added by [Jaapp](https://github.com/Jaapp-):**
 
-Promote
+Promote someone to admin:
 
 ```xml
 <iq type="set" id="[GUID]">
@@ -272,7 +272,8 @@ Promote
 </iq>
 ```
 
-Demote
+Demote:
+
 ```xml
 <iq type="set" id="[GUID]">
     <query xmlns="kik:groups:admin">
@@ -283,7 +284,8 @@ Demote
 </iq>
 ```
 
-Remove
+Remove someone from group:
+
 ```xml
 <iq type="set" id="[GUID]">
     <query xmlns="kik:groups:admin">
@@ -294,7 +296,8 @@ Remove
 </iq>
 ```
 
-Add
+Add someone to group:
+
 ```xml
 <iq type="set" id="[GUID]">
     <query xmlns="kik:groups:admin">
@@ -305,8 +308,7 @@ Add
 </iq>
 ```
 
-
-Ban
+Ban:
 ```xml
 <iq type="set" id="[GUID]">
     <query xmlns="kik:groups:admin">
@@ -317,7 +319,7 @@ Ban
 </iq>
 ```
 
-Unban
+Unban:
 ```xml
 <iq type="set" id="[GUID]">
     <query xmlns="kik:groups:admin">
