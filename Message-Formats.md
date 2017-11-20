@@ -224,7 +224,112 @@ Response:
 ```
 _According to the code the request is succesfull if `status` is equal to `ok`, otherwise it has failed._
 
-**Events added by [Jaapp](https://github.com/Jaapp-) - Account registering:**
+Request to make another member an admin:
+```xml
+<iq type="set" id="[GUID]">
+	<query xmlns="kik:groups:admin">
+		<g jid="[GROUP_JID]">
+			<m a="1">[USER_JID]</m>
+		</g>
+	</query>
+</iq>
+```
+Response when the bot is an admin and the target user is in the group:
+```xml
+<iq to="[BOT_JID]" type="result" id="[GUID]">
+	<query xmlns="kik:groups:admin"/>
+</iq>
+```
+_The request also succeeds if the user is already an admin_
+
+Response when the bot is not an admin:
+```xml
+<iq to="[BOT_JID]" type="error" id="[GUID]">
+	<query xmlns="kik:groups:admin"><!-- the server echo's back the request as well -->
+		<g jid="[GROUP_JID]">
+			<m a="1">[TARGET_USER_JID]</m>
+		</g>
+	</query>
+	<error type="modify" code="400">
+		<bad-request xmlns="urn:ietf:params:xml:ns:xmpp-stanzas"/>
+		<not-admin/>
+	</error>
+</iq>
+```
+According to the code the request has succeded if one of the following nodes are *not* present in the response before reaching the closing `</iq>`
+- `<not-authorized/>` The bot is not authorized__
+- `<not-member/>` The target member is not in the group__
+- `<bad-request/>`
+
+**Events added by [Jaapp](https://github.com/Jaapp-):**
+
+Promote
+
+```xml
+<iq type="set" id="[GUID]">
+    <query xmlns="kik:groups:admin">
+	<g jid="[GUID]">
+	    <m a="1">[USER_JID]@talk.kik.com</m>
+	</g>
+    </query>
+</iq>
+```
+
+Demote
+```xml
+<iq type="set" id="[GUID]">
+    <query xmlns="kik:groups:admin">
+	<g jid="[GUID]">
+	    <m a="0">[USER_JID]@talk.kik.com</m>
+	</g>
+    </query>
+</iq>
+```
+
+Remove
+```xml
+<iq type="set" id="[GUID]">
+    <query xmlns="kik:groups:admin">
+	<g jid="[GUID]">
+	    <m r="1">[USER_JID]@talk.kik.com</m>
+	</g>
+    </query>
+</iq>
+```
+
+Add
+```xml
+<iq type="set" id="[GUID]">
+    <query xmlns="kik:groups:admin">
+	<g jid="[GUID]">
+	    <m>[USER_JID]@talk.kik.com</m>
+	</g>
+    </query>
+</iq>
+```
+
+
+Ban
+```xml
+<iq type="set" id="[GUID]">
+    <query xmlns="kik:groups:admin">
+	<g jid="[GUID]">
+	    <b>[USER_JID]@talk.kik.com</b>
+	</g>
+    </query>
+</iq>
+```
+
+Unban
+```xml
+<iq type="set" id="[GUID]">
+    <query xmlns="kik:groups:admin">
+	<g jid="[GUID]">
+	    <b r="1">[USER_JID]@talk.kik.com</b>
+	</g>
+    </query>
+</iq>
+```
 
 Validating first/last name:
 ```xml
