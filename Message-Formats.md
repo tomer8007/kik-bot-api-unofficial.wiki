@@ -148,3 +148,150 @@ Response to requesting roster:
 	</query>
 </iq>
 ```
+
+**Events added by [Jaapp](https://github.com/Jaapp-) - Account registering:**
+
+Validating first/last name:
+```xml
+<iq type="get" id="[GUID]">
+    <query xmlns="kik:iq:check-unique">
+	<first>[FIRST_NAME]</first>
+	<last>[LAST_NAME]</last>
+    </query>
+</iq>
+```
+
+Response for validating first/alst name:
+```xml
+<iq id="[GUID]" type="result">
+    <query xmlns="kik:iq:check-unique">
+	<first is-valid="[GUID]">[FIRST_NAME]</first>
+	<last is-valid="[GUID]">[LAST_NAME]</last>
+    </query>
+</iq>
+```
+
+Validating username:
+
+```xml
+<iq type="get" id="[GUID]">
+    <query xmlns="kik:iq:check-unique">
+	<username>[USER_NAME]</username>
+    </query>
+</iq>
+````
+Response validating username:
+
+```xml
+<iq id="[GUID]" type="result">
+    <query xmlns="kik:iq:check-unique">
+	<username is-unique="false">[USER_NAME]</username>
+    </query>
+</iq>
+```
+
+Registering an account without captcha:
+```xml
+<iq type="set" id="[GUID]">
+    <query xmlns="jabber:iq:register">
+	<email>[EMAIL]</email>
+	<passkey-e>[PASSKEY_E]</passkey-e>
+	<passkey-u>[PASSKEY_U]</passkey-u>
+	<device-id>[DEVICE_ID]</device-id>
+	<username>[USERNAME]</username>
+	<first>[FIRST_NAME]</first>
+	<last>[LAST_NAME]</last>
+	<birthday>1974-11-20</birthday>
+	<version>11.38.0.18991</version>
+	<device-type>android</device-type>
+	<model>Nexus 7</model>
+	<android-sdk>25</android-sdk>
+	<registrations-since-install>1</registrations-since-install>
+	<install-date>unknown</install-date>
+	<logins-since-install>0</logins-since-install>
+	<prefix>CAN</prefix>
+	<lang>en_US</lang>
+	<brand>google</brand>
+	<android-id>[ANDROID_ID]</android-id>
+    </query>
+</iq>
+```
+
+Response for registering an account without captcha:
+```xml
+<iq id="[GUID]" type="error">
+    <query xmlns="jabber:iq:register">
+	<email>[EMAIL]</email>
+	<passkey-e>[PASSKEY_E]</passkey-e>
+	<passkey-u>[PASSKEY_U]</passkey-u>
+	<device-id>[DEVICE_ID]</device-id>
+	<username>[USERNAME]</username>
+	<first>[FIRST_NAME]</first>
+	<last>[LAST_NAME]</last>
+	<birthday>1974-11-20</birthday>
+	<version>11.38.0.18991</version>
+	<device-type>android</device-type>
+	<model>Nexus 7</model>
+	<android-sdk>25</android-sdk>
+	<registrations-since-install>1</registrations-since-install>
+	<install-date>unknown</install-date>
+	<logins-since-install>0</logins-since-install>
+	<prefix>CAN</prefix>
+	<lang>en_US</lang>
+	<brand>google</brand>
+	<android-id>[ANDROID_ID]</android-id>
+    </query>
+    <error code="406" type="modify">
+	<not-acceptable xmlns="urn:ietf:params:xml:ns:xmpp-stanzas"/>
+	<challenge xmlns="kik:challenge">
+	    <captcha-type>web</captcha-type>
+	    <captcha-url>https://captcha.kik.com/?id=3-CAISiQH3dSVnHFxSCTcxpLm6xpIRal28c1ZY7O4sL7QEzbr4qicZMlZ3CNTEZchgi2y7SrD5Dx2HEv7-aAUAI7D3sghKUJVMFa40sahnwmPjbfFtn6JdC2tafixYgBgbsgW706uImDJTqpULUUEJOS-IevcGpiC1PazXFiU6udk_rIPX2wR0DPKsZifoGRoQ8NibGHt7-xa-kdZDonatbyIfofH3geWQWZq31WeeQzP2ykl_uxBRbdLxNKx7g8ewcioQW9biyUFQ1aWnADmF9V1_TQ&amp;lang=en&amp;is_native=false</captcha-url>
+	    <captcha-challenge-id>3-CAISiQH3dSVnHFxSCTcxpLm6xpIRal28c1ZY7O4sL7QEzbr4qicZMlZ3CNTEZchgi2y7SrD5Dx2HEv7-aAUAI7D3sghKUJVMFa40sahnwmPjbfFtn6JdC2tafixYgBgbsgW706uImDJTqpULUUEJOS-IevcGpiC1PazXFiU6udk_rIPX2wR0DPKsZifoGRoQ8NibGHt7-xa-kdZDonatbyIfofH3geWQWZq31WeeQzP2ykl_uxBRbdLxNKx7g8ewcioQW9biyUFQ1aWnADmF9V1_TQ</captcha-challenge-id>
+	</challenge>
+    </error>
+</iq>
+```
+
+Registering an account with filled-in captcha:
+```xml
+<iq type="set" id="[GUID]">
+    <query xmlns="jabber:iq:register">
+	<email>[EMAIL]</email>
+	<passkey-e>[PASSKEY_E]</passkey-e>
+	<passkey-u>[PASSKEY_U]</passkey-u>
+	<device-id>[DEVICE_ID]</device-id>
+	<username>[USERNAME]</username>
+	<first>[FIRST_NAME]</first>
+	<last>[LAST_NAME]</last>
+	<birthday>1974-11-20</birthday>
+	<challenge>
+	    <response>eyJraWQiOiI4YTNiZWM2N2IwN2I0MjcxMmMxMDI1YTJhZDJjZDcwYjk5ZGI4MTQ4IiwiY3R5IjoidGV4dFwvcGxhaW4iLCJhbGciOiJSUzI1NiJ9.My1DQUlTaVFIM2RTVm5IRnhTQ1RjeHBMbTZ4cElSYWwyOGMxWlk3TzRzTDdRRXpicjRxaWNaTWxaM0NOVEVaY2hnaTJ5N1NyRDVEeDJIRXY3LWFBVUFJN0Qzc2doS1VKVk1GYTQwc2FobndtUGpiZkZ0bjZKZEMydGFmaXhZZ0JnYnNnVzcwNnVJbURKVHFwVUxVVUVKT1MtSWV2Y0dwaUMxUGF6WEZpVTZ1ZGtfcklQWDJ3UjBEUEtzWmlmb0dSb1E4TmliR0h0Ny14YS1rZFpEb25hdGJ5SWZvZkgzZ2VXUVdacTMxV2VlUXpQMnlrbF91eEJSYmRMeE5LeDdnOGV3Y2lvUVc5Yml5VUZRMWFXbkFEbUY5VjFfVFE.i0uIxt8---IddaR_y9cGqYm977IcvrSV-m3VPQv_Ape4OF5HY_FwuWBcZUdmUy4UwhZSQhIi5zmwpF6k9UnOgAeQg2QQUfXFXH-L5bChKCd-vrZ2r-V-cv0i6B1e74omAn5t8xxtDgjvJFrRr0qYY6hLxTM2E1fwqzjfjdC9ijM1wnI3jw7sE-on2Kc6OEW6kCgiFcbpurC8Gz7AxDhIybHqnKNOdhiPZalw0peFbEIKa9NLDRT2xEjmM2elkhyJ7re5jGS9u_nyQxjILYjFR1bVcdtHwkOAUzMpMKEGJANMztswLZy4ElNergP4O0pc6hS-4-fApjsacaO-Ew_M6Q</response>
+	</challenge>
+	<version>11.38.0.18991</version>
+	<device-type>android</device-type>
+	<model>Nexus 7</model>
+	<android-sdk>25</android-sdk>
+	<registrations-since-install>1</registrations-since-install>
+	<install-date>unknown</install-date>
+	<logins-since-install>0</logins-since-install>
+	<prefix>CAN</prefix>
+	<lang>en_US</lang>
+	<brand>google</brand>
+	<android-id>[ANDROID_ID]</android-id>
+    </query>
+</iq>
+```
+
+Response for registering an account with captcha:
+```xml
+<iq id="[GUID]" type="result">
+    <query xmlns="jabber:iq:register">
+	<node>[USERNAME]_53w</node>
+	<xiphias>
+	    <response method="GetParticipatingExperiments" service="mobile.abtesting.v1.AbTesting">
+		<body>ChkKEWtpbl93YWxsZXRfaXBob25lEgRzaG93ChoKEmtpbl93YWxsZXRfYW5kcm9pZBIEc2hvdwoYCg1naWZfZmF2b3JpdGVzEgdjb250cm9sCh0KE2dyb3VwX2FkZF9wbGFjZW1lbnQSBmJvdHRvbQohChlzZW5kX2dyb3VwX2ludml0ZV9pbl9jaGF0EgRzaG93CiIKD211bHRpcGxlX3Bob3RvcxIPbXVsdGlwbGVfcGhvdG9zCh0KEmJvdC1yZXBseWJ1dHRvbi1VSRIHY29udHJvbAonCh9ib3RfY29udGVudF9tZXNzYWdlX2F0dHJpYnV0aW9uEgRzaG93CiAKFHNyLWtleWJvYXJkLWljb24taW9zEgh0b29sLXRpcAokChx0ZXh0X3dpZGdldF90aWN0YWN0b2Vib3RfaW9zEgRzaG93Ch8KFHB1c2hub3RpZl92aWRlb19jaGF0Egdjb250cm9sChYKDnZvaWNlX21lc3NhZ2VzEgRzaG93ChcKD3BnX3Nob3dfaW5fcGx1cxIEc2hvdwoYChBoYXNodGFnc19iYWRnaW5nEgRzaG93Ch8KF3B1YmxpY2dyb3Vwc19oZWxwZXJfaW9zEgRzaG93ChcKDHByb2ZpbGUtYmlvcxIHY29udHJvbAohChZwcm9maWxlX3RoZW1lc19hbmRyb2lkEgdjb250cm9sCi8KJGVtb2ppLXN0YXR1cy1wcm9maWxlLXBpY3R1cmUtcmVsZWFzZRIHY29udHJvbApACihzZXR0aW5nc19waG90b3ByZXZpZXdfZWZmZWN0c2FuZGNhcHRpb25zEhRmaWx0ZXJzX2FuZF9jYXB0aW9ucwoeChZzdWdnZXN0ZWQtY2hhdHMtaXBob25lEgRzaG93ChMKC3F1aWNrX3JlcGx5EgRzaG93ChoKEG5ld19raWtfZGVmYXVsdHMSBmVuYWJsZQouCiNuZXdfcGVvcGxlX25vdGlmaWNhdGlvbl9zZXR0aW5nX2JhchIHZW5hYmxlZAogChhzaGFyZV9ncm91cF9saW5rc19pcGhvbmUSBHNob3cKIwoRc2hhcmVfZ3JvdXBfbGlua3MSDnBpY3R1cmVfYnV0dG9uChgKEHByaXZhY3lfc2V0dGluZ3MSBHNob3cKJQoaZW5oYW5jZWRfZ2lmX3RhYl8yX2FuZHJvaWQSB2NvbnRyb2wKHwoSbmV0d29ya19lbmNyeXB0aW9uEglmb3JjZV9zc2wKHwoVYmFuLW5vbi1ncm91cC1tZW1iZXJzEgZiYW4tZW0KLAobYmV0dGVyX3B1c2hfb3B0aW5fcmVtaW5kZXJzEg1sb3dfZnJlcXVlbmN5Ch0KFXNjcmliYmxlX2NoYXRfcmVsZWFzZRIEc2hvdwoaChJ2aWRlb2NoYXRfc3RpY2tlcnMSBHNob3cKGgoLZnVsbF9zY3JlZW4SC2Z1bGxfc2NyZWVuChcKD3N1Z2dlc3RlZC1jaGF0cxIEc2hvdwoXCgxnaWYtY2FtZXJhLTISB2NvbnRyb2wKHAoMZWZmZWN0c19oaW50EgxlZmZlY3RzX2hpbnQKJgoRcmVtb3ZlX21pcnJvcmxlc3MSEXJlbW92ZV9taXJyb3JsZXNzCi4KJXZpZGVvX2NoYXRfbm90aWZpY2F0aW9uX3NvdW5kX2FuZHJvaWQSBXNvdW5kCi0KJHZpZGVvX2NoYXRfbm90aWZpY2F0aW9uX3NvdW5kX2lwaG9uZRIFc291bmQKJQoWdGFwX3RvX3ZpZGVvY2hhdF9oaW50cxILYWN0aXZlX2hpbnQKIQoZbmF0aXZlX3N0aWNrZXJzX2lwaG9uZV92MhIEc2hvdwofChduYXRpdmVfc3RpY2tlcnNfYW5kcm9pZBIEc2hvdwohChlmdWxsc2NyZWVuX2NhbWVyYV9hbmRyb2lkEgRzaG93ChsKE2dpZl9zZWFyY2hfYWxsX3RhYnMSBHNob3cKFwoPaGFzaHRhZ3NfcmV0dXJuEgRzaG93Ch4KFmhhc2h0YWdzX3JldHVybl9pcGhvbmUSBHNob3cKHAoRcGVyc2lzdF9jaGF0X2xpc3QSB3BlcnNpc3QKGQoPdW5ibHVyX25ld19jaGF0EgZ1bmJsdXIKMworaW5saW5lX2ludml0ZV9mcmllbmRfdmlhX3VzZV9waG9uZV9jb250YWN0cxIEc2hvdwosCiBkaXNhYmxlX3JlYWRfcmVjZWlwdHNfbmV3X3Blb3BsZRIIZGlzYWJsZWQKFQoNbmV3X2NoYXRzX2JhchIEc2hvdwocChRsYXJnZV9wcm9maWxlX2hlYWRlchIEc2hvdwoZChFmdWxsc2NyZWVuX2NhbWVyYRIEc2hvdwoaChJlbmhhbmNlZF9naWZfdGFiXzISBHNob3cKKAogYWJtX3VwbG9hZF9jb250YWN0c19vbl9vcHRfb3V0XzMSBHNob3cKEwoLZ3Jhbl9yZXBvcnQSBHNob3cKHAoUZ3JhbnVsYXJfcmVwb3J0X3NwYW0SBHNob3cKGQoRa2lsbF9pbWFnZV9zZWFyY2gSBGhpZGUKIQoZa2lsbF9pbWFnZV9zZWFyY2hfYW5kcm9pZBIEaGlkZQoXCg9hYm1fZmluZF9wZW9wbGUSBHNob3cKIQoZYWJtX2J1dHRvbl9tb3ZlX3RvX3RhbGt0bxIEc2hvdwofChVhYm1fcmVnaXN0cmF0aW9uX2Zsb3cSBnNjcmVlbgocChRlbmFibGVfYm90c19mZWF0dXJlcxIEc2hvdwodChV0YWxrX3RvX2lubGluZV90cmF5XzISBHNob3cKHgoWb3B0X2luX3ZpYV9jaGF0X2xpc3RfMhIEc2hvdwofChdoaWRlX2Nvbm5lY3Rpbmdfc3Bpbm5lchIEaGlkZQodChJiYWNrZ3JvdW5kX3JlZnJlc2gSB2VuYWJsZWQKJAoSYWJtX29wdF9vdXRfYnV0dG9uEg50b3BfcmlnaHRfZ3JleQodChVtdXRlX25ld19jaGF0c19idXR0b24SBHNob3cKKwogY2hhdHNjcmVlbl9yYXRpbmdzYnViYmxlX2FuZHJvaWQSB2NvbnRyb2wKGwoQbmV3X3RvX2tpa19iYWRnZRIHY29udHJvbAoiChdtZXNzYWdlX2JhdGNoX2NvdW50X2lvcxIHY29udHJvbAotCiVhYm1fdXBsb2FkX2NvbnRhY3RzX29uX29wdF9vdXRfZGFtbml0EgRzaG93CiEKG25ldHdvcmtfaW50ZXJmYWNlX3NlbGVjdGlvbhICb3MKHQoWc2hvdWxkX2Fsd2F5c19zZWVfdGhpcxIDYWxsCicKFmxlZ2FjeV9oYXNoX2V4cGVyaW1lbnQSDXNlY29uZFZhcmlhbnQKJgoVdmVydXNfaGFzaF9leHBlcmltZW50Eg1zZWNvbmRWYXJpYW50Cg4KCGFfYV90ZXN0EgJhMRAB</body>
+	    </response>
+	</xiphias>
+    </query>
+</iq>
+```
