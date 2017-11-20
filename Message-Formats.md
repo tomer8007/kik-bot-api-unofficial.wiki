@@ -149,6 +149,65 @@ Response to requesting roster:
 </iq>
 ```
 
+Receiving an image taken with the kik camera in a group chat:
+```xml
+<message from="[USER_JID]@talk.kik.com" cts="1511197075873" to="[BOT_JID]@talk.kik.com" id="[GUID]" xmlns="kik:groups" type="groupchat">
+	<pb/>
+	<kik push="true" hop="true" app="chat" timestamp="1511197075873" qos="true"/>
+	<request r="true" xmlns="kik:message:receipt" d="true"/>
+	<content app-id="com.kik.ext.camera" id="[GUID]" v="2">
+		<strings>
+			<app-name>Camera</app-name>
+			<file-size>49656</file-size>
+			<allow-forward>true</allow-forward>
+			<file-content-type>image/jpeg</file-content-type>
+			<file-name>[GUID from content#id].jpg</file-name>
+			<file-url>https://platform.kik.com/content/files/[GUID from content#id]?t=[KEY]</file-url>
+		</strings>
+		<extras/>
+		<hashes>
+			<sha1-original>B00C270632D11ECE461A487052394975A47EAA28</sha1-original>
+			<sha1-scaled>E5CDB95540F7ADE7801CA152CC8C33227ABCEA92</sha1-scaled>
+			<blockhash-scaled>00000001FFFEFF7F03A0FFFEFFF00000FFFFEFC700030010000F3FFFFC03001F</blockhash-scaled>
+		</hashes>
+		<images>
+			<preview>LARGE_BLOB_OF_DATA</preview>
+			<icon>LARGE_BLOB_OF_DATA</icon>
+		</images>
+		<uris/>
+	</content><g jid="[GROUP_JID]@groups.kik.com"/>
+</message>
+```
+Receiving a gallery image in a group chat:
+```xml
+<message from="[USER_JID]@talk.kik.com" cts="1511197087988" to="[BOT_JID]@talk.kik.com" id="[GUID]" xmlns="kik:groups" type="groupchat">
+	<pb/>
+	<kik push="true" hop="true" app="chat" timestamp="1511197087988" qos="true"/>
+	<request r="true" xmlns="kik:message:receipt" d="true"/>
+	<content app-id="com.kik.ext.gallery" id="[GUID]" v="2">
+		<strings>
+			<app-name>Gallery</app-name>
+			<file-size>171087</file-size>
+			<allow-forward>true</allow-forward>
+			<file-name>[GUID from content#id].jpg</file-name>
+			<file-url>https://platform.kik.com/content/files/[GUID from content#id]?t=[KEY]</file-url>
+		</strings>
+		<extras/>
+		<hashes>
+			<sha1-scaled>EC3C7C23B00F84010B33754AC7E51FCD26E630A3</sha1-scaled>
+			<blockhash-scaled>FFFE00000000FFFF00001F101FFE3FFE1FE00FF807F803F01FFE0FFC07F80040</blockhash-scaled>
+			<sha1-original>9AE9130EE3BB5CCC7F8D449B5BD778D4A916BD6C</sha1-original>
+		</hashes>
+		<images>
+			<preview>LARGE_BLOB_OF_DATA</preview>
+			<icon>LARGE_BLOB_OF_DATA</icon>
+		</images>
+		<uris/>
+	</content><g jid="[GROUP_JID]@groups.kik.com"/>
+</message>
+```
+_Note: the image urls can be opened in a browser without further authentication_
+
 **Events added by [Jaapp](https://github.com/Jaapp-) - Account registering:**
 
 Validating first/last name:
