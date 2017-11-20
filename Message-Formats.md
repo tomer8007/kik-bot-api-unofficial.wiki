@@ -3,7 +3,7 @@ This page is useful when you want to support a type of event which is not implem
 
 **Events added by [maritaria](https://github.com/maritaria)**:
 
- When your bot gets added to a group (the bot has chatted with the inviter, so it gets added immediately)
+ When your bot gets added to a group (the bot has chatted with the inviter, so it gets added immediately):
 ```xml
 <message from="[NUMBERS]_g@groups.kik.com" to="mari_bot_3gn@talk.kik.com" type="groupchat" id="[GUID]" xmlns="jabber:client">
     <kik qos="true" app="all" hop="true" timestamp="1510865418472" push="false"/>
@@ -20,7 +20,7 @@ This page is useful when you want to support a type of event which is not implem
     <sysmsg xmlns="kik:msg:info">[FIRSTNAME] [LASTNAME] has added you to the chat</sysmsg>
 </message>
 ```
-When someone leaves a (public) group your bot is a member of.
+When someone leaves a (public) group your bot is a member of:
 ```xml
 <message type="groupchat" xmlns="jabber:client" id="[GUID]" from="[NUMBERS]_g@groups.kik.com" to="[BOT_JID]@talk.kik.com"><!-- JID of group -->
 	<kik timestamp="1510911460608" push="false" app="all" qos="true" hop="true"/>
@@ -256,10 +256,7 @@ Response when the bot is not an admin:
 	</error>
 </iq>
 ```
-According to the code the request has succeded if one of the following nodes are *not* present in the response before reaching the closing `</iq>`
-- `<not-authorized/>` The bot is not authorized__
-- `<not-member/>` The target member is not in the group__
-- `<bad-request/>`
+_According to the code the request has succeded if one of the following nodes are *not* present in the response before reaching the closing `</iq>`:_ `<not-authorized/>` (_The bot is not authorized_), `<not-member/>` _(The target member is not in the group)_, `<bad-request/>`
 
 **Events added by [Jaapp](https://github.com/Jaapp-):**
 
