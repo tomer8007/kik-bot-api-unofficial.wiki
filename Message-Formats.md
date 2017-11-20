@@ -330,7 +330,9 @@ Unban:
 </iq>
 ```
 
-Validating first/last name:
+_Banned members are listed with <b>[JID]</b> instead of <m>._
+
+Validating first/last name when registering:
 ```xml
 <iq type="get" id="[GUID]">
     <query xmlns="kik:iq:check-unique">
