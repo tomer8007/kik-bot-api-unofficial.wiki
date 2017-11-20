@@ -330,7 +330,7 @@ Unban:
 </iq>
 ```
 
-_Banned members are listed with <b>[JID]</b> instead of <m>._
+_Banned members are listed with \<b\>[JID]\</b\> instead of \<m\>._
 
 Validating first/last name when registering:
 ```xml
