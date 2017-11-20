@@ -208,6 +208,22 @@ Receiving a gallery image in a group chat:
 ```
 _Note: the image urls can be opened in a browser without further authentication_
 
+Removing a friend using their JabberID:
+```xml
+<iq type="set" id="[GUID]">
+	<query xmlns="kik:iq:friend">
+		<remove jid="[FRIEND_JID]" />
+	</query>
+</iq>
+```
+Response:
+```xml
+<iq to="[BOT_JID]" id="[GUID_FROM_REQUEST]" type="result">
+	<query status="ok" xmlns="kik:iq:friend"/>
+</iq>
+```
+_According to the code the request is succesfull if `status` is equal to `ok`, otherwise it has failed._
+
 **Events added by [Jaapp](https://github.com/Jaapp-) - Account registering:**
 
 Validating first/last name:
