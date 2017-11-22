@@ -365,6 +365,19 @@ Unban:
 
 _Banned members are listed with \<b\>[JID]\</b\> instead of \<m\>._
 
+Notification message when another admin has unbanned a member:
+
+```xml
+<message id="[GUID]" to="[BOT_JID]" type="groupchat" xmlns="jabber:client" from="[GROUP_JID]">
+	<kik qos="true" timestamp="1511359715596" app="all" push="false" hop="true"/>
+	<request r="false" d="false" xmlns="kik:message:receipt"/>
+	<roster/>
+	<g jid="[GROUP_JID]"/>
+	<status jid="[UNBANNED_USER_JID]">[FIRSTNAME] [LASTNAME] has unbanned [FIRSTNAME]
+ [LASTNAME]</status>
+</message>
+```
+
 When someone makes you admin:
 
 ```xml
