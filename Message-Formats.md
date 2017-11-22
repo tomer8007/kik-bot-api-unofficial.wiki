@@ -3,7 +3,7 @@ This page is useful when you want to support a type of event which is not implem
 
 **Events added by [maritaria](https://github.com/maritaria)** and [Jaapp](https://github.com/Jaapp-).
 
-## General messeging ##
+## General ##
 
 Receiving a delivery notification for a sent message:
 
