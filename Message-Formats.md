@@ -1,101 +1,12 @@
 The following message formats are known but not necessarily parsed (implemented) yet.
 This page is useful when you want to support a type of event which is not implemented yet by the API, or if you just want to have an idea of what certain events look like in XMPP.
 
-**Events added by [maritaria](https://github.com/maritaria)**:
+**Events added by [maritaria](https://github.com/maritaria)** and [Jaapp](https://github.com/Jaapp-).
 
- When your bot gets added to a group (the bot has chatted with the inviter, so it gets added immediately):
-```xml
-<message from="[NUMBERS]_g@groups.kik.com" to="mari_bot_3gn@talk.kik.com" type="groupchat" id="[GUID]" xmlns="jabber:client">
-    <kik qos="true" app="all" hop="true" timestamp="1510865418472" push="false"/>
-    <request d="false" r="false" xmlns="kik:message:receipt"/>
-    <roster/>
-    <g is-public="true" jid="[NUMBERS]_g@groups.kik.com"><!-- NUMBERS same as message.from -->
-        <code>#[PUBLIC_GROUP_HASH]</code>
-        <n>Bot testing ground</n>
-        <pic ts="1505911808105">http://profilepics.cf.kik.com/[REDACTED]</pic>
-        <m>[JID]@talk.kik.com</m><!-- The jid of the bot is also in the list -->
-        <m>[JID]@talk.kik.com</m><!-- Some other member -->
-        <m s="1" a="1">[JID]@talk.kik.com</m><!-- Owner account, S=owner A=admin -->
-    </g>
-    <sysmsg xmlns="kik:msg:info">[FIRSTNAME] [LASTNAME] has added you to the chat</sysmsg>
-</message>
-```
-When someone leaves a (public) group your bot is a member of:
-```xml
-<message type="groupchat" xmlns="jabber:client" id="[GUID]" from="[NUMBERS]_g@groups.kik.com" to="[BOT_JID]@talk.kik.com"><!-- JID of group -->
-	<kik timestamp="1510911460608" push="false" app="all" qos="true" hop="true"/>
-	<request d="false" r="false" xmlns="kik:message:receipt"/>
-	<roster/>
-	<g jid="[NUMBERS]_g@groups.kik.com"> <!-- JID of group -->
-		<l>[USER_JID]@talk.kik.com</l><!-- JID of user that left -->
-	</g>
-	<status jid="[USER_JID]@talk.kik.com">[FIRSTNAME] [LASTNAME] has left the chat</status>
-</message>
-```
-When someone starts or is typing:
-```xml
-<message id="[GUID]" type="groupchat" xmlns="kik:groups" from="[TYPING_USER_JID]@talk.kik.com" to="[BOT_JID]@talk.kik.com">
-	<pb/>
-	<kik timestamp="1510911793198" push="false" app="chat" qos="false" hop="true"/>
-	<is-typing val="true"/>
-	<g jid="[GROUP_JID]@groups.kik.com"/><!-- the group the user is typing in -->
-</message>
-```
-When someone stops typing:
-```xml
-<message id="[GUID]" type="groupchat" xmlns="kik:groups" from="[TYPING_USER_JID]@talk.kik.com" to="[BOT_JID]@talk.kik.com">
-	<pb/>
-	<kik timestamp="1510911793414" push="false" app="chat" qos="false" hop="true"/>
-	<is-typing val="false"/>
-	<g jid="[GROUP_JID]@groups.kik.com"/>
-</message>
-```
-When someone sends a message in a group:
-```xml
-<message id="[GUID]" type="groupchat" cts="1510911505345" xmlns="kik:groups" from="[USER_JID]@talk.kik.com" to="[BOT_JID]@talk.kik.com">
-	<body>Is vervelend... aan de plus kant ik weet nu hoe het eruit ziet als iemand we gaat...</body><!-- This is the original message as captured during the test -->
-	<pb/>
-	<preview>Is vervele...</preview><!-- some shortened version of the body -->
-	<kik timestamp="1510911505345" push="true" app="chat" qos="true" hop="true"/>
-	<request d="true" r="true" xmlns="kik:message:receipt"/>
-	<ri/>
-	<g jid="[GROUP_JID]@groups.kik.com"/><!-- group the message was posted in -->
-</message>
-```
+## General messeging ##
 
-Someone makes you admin:
-```xml
-<message type="groupchat" to="[BOT_JID]@talk.kik.com" xmlns="jabber:client" id="[GUID]" from="[GROUP_JID]@groups.kik.com">
-	<kik hop="true" push="false" app="all" qos="true" timestamp="1511180642944"/>
-	<request d="false" r="false" xmlns="kik:message:receipt"/>
-	<roster/>
-	<g jid="[GROUP_JID]@groups.kik.com"/>
-	<sysmsg xmlns="kik:msg:info">You have been promoted to admin by [ADMIN_FIRSTNAME] [ADMIN_LASTNAME]</sysmsg>
-</message>
-```
-Owner removing adminship:
-```xml
-<message type="groupchat" to="[BOT_JID]@talk.kik.com" xmlns="jabber:client" id="[GUID]" from="[GROUP_JID]@groups.kik.com">
-	<kik hop="true" push="false" app="all" qos="true" timestamp="1511180665857"/>
-	<request d="false" r="false" xmlns="kik:message:receipt"/>
-	<roster/>
-	<g jid="[GROUP_JID]@groups.kik.com"/>
-	<sysmsg xmlns="kik:msg:info">Your admin status has been removed by [ADMIN_FIRSTNAME] [ADMIN_LASTNAME]</sysmsg>
-</message>
-```
+Receiving a delivery notification for a sent message:
 
-Sending a message from the bot:
-```xml
-<message type="groupchat" to="[GROUP_JID]@groups.kik.com" id="[GUID]" cts="1511183566420"><!-- id is MESSAGE_ID later on -->
-	<body>[MESSAGE_TO_SEND]</body>
-	<pb></pb>
-	<preview></preview><!-- this doesnt matter -->
-	<kik push="true" qos="true" timestamp="1511183566420" />
-	<request xmlns="kik:message:receipt" r="true" d="true" /><!-- r: receive read request d: receive delivery request -->
-	<ri/>
-</message>
-```
-Receiving a delivery notification for a send message:
 ```xml
 <message type="receipt" id="[GUID]" xmlns="jabber:client" to="[BOT_JID]@talk.kik.com" from="[USER_JID]@talk.kik.com">
 	<receipt type="delivered" xmlns="kik:message:receipt">
@@ -105,7 +16,9 @@ Receiving a delivery notification for a send message:
 	<g jid="[GROUP_JID]@groups.kik.com"/>
 </message>
 ```
-Receiving a read notification for a send message:
+
+Receiving a read notification for a sent message:
+
 ```xml
 <message from="[USER_JID]@talk.kik.com" to="[BOT_JID]@talk.kik.com" type="receipt" cts="1511183930239" xmlns="jabber:client" id="[GUID]">
 	<kik qos="true" timestamp="1511183930239" push="false" hop="true" app="chat"/>
@@ -119,12 +32,15 @@ Receiving a read notification for a send message:
 ```
 
 Requesting the roster (the groups and people you are chatting with):
+
 ```xml
 <iq type="get" id="[GUID]">
 	<query p="8" xmlns="jabber:iq:roster" />
 </iq>
 ```
+
 Response to requesting roster:
+
 ```xml
 <iq to="[BOT_JID]@talk.kik.com/CAN167da12427ee4dc4a36b40e8debafc25" type="result" id="[REQUEST_GUID]">
 	<query ts="1511180666000" xmlns="jabber:iq:roster">
@@ -149,7 +65,97 @@ Response to requesting roster:
 </iq>
 ```
 
+Removing a friend using their JabberID:
+
+```xml
+<iq type="set" id="[GUID]">
+	<query xmlns="kik:iq:friend">
+		<remove jid="[FRIEND_JID]" />
+	</query>
+</iq>
+```
+
+Response:
+
+```xml
+<iq to="[BOT_JID]" id="[GUID_FROM_REQUEST]" type="result">
+	<query status="ok" xmlns="kik:iq:friend"/>
+</iq>
+```
+_According to the code the request is succesfull if `status` is equal to `ok`, otherwise it has failed._
+
+## Group messeging ##
+
+When your bot gets added to a group (the bot has chatted with the inviter, so it gets added immediately):
+
+```xml
+<message from="[NUMBERS]_g@groups.kik.com" to="mari_bot_3gn@talk.kik.com" type="groupchat" id="[GUID]" xmlns="jabber:client">
+    <kik qos="true" app="all" hop="true" timestamp="1510865418472" push="false"/>
+    <request d="false" r="false" xmlns="kik:message:receipt"/>
+    <roster/>
+    <g is-public="true" jid="[NUMBERS]_g@groups.kik.com"><!-- NUMBERS same as message.from -->
+        <code>#[PUBLIC_GROUP_HASH]</code>
+        <n>Bot testing ground</n>
+        <pic ts="1505911808105">http://profilepics.cf.kik.com/[REDACTED]</pic>
+        <m>[JID]@talk.kik.com</m><!-- The jid of the bot is also in the list -->
+        <m>[JID]@talk.kik.com</m><!-- Some other member -->
+        <m s="1" a="1">[JID]@talk.kik.com</m><!-- Owner account, S=owner A=admin -->
+    </g>
+    <sysmsg xmlns="kik:msg:info">[FIRSTNAME] [LASTNAME] has added you to the chat</sysmsg>
+</message>
+```
+
+Sending a message in a group:
+
+```xml
+<message type="groupchat" to="[GROUP_JID]@groups.kik.com" id="[GUID]" cts="1511183566420"><!-- id is MESSAGE_ID later on -->
+	<body>[MESSAGE_TO_SEND]</body>
+	<pb></pb>
+	<preview></preview><!-- this doesnt matter -->
+	<kik push="true" qos="true" timestamp="1511183566420" />
+	<request xmlns="kik:message:receipt" r="true" d="true" /><!-- r: receive read request d: receive delivery request -->
+	<ri/>
+</message>
+```
+
+When someone sends a message in a group:
+
+```xml
+<message id="[GUID]" type="groupchat" cts="1510911505345" xmlns="kik:groups" from="[USER_JID]@talk.kik.com" to="[BOT_JID]@talk.kik.com">
+	<body>Is vervelend... aan de plus kant ik weet nu hoe het eruit ziet als iemand we gaat...</body><!-- This is the original message as captured during the test -->
+	<pb/>
+	<preview>Is vervele...</preview><!-- some shortened version of the body -->
+	<kik timestamp="1510911505345" push="true" app="chat" qos="true" hop="true"/>
+	<request d="true" r="true" xmlns="kik:message:receipt"/>
+	<ri/>
+	<g jid="[GROUP_JID]@groups.kik.com"/><!-- group the message was posted in -->
+</message>
+```
+
+When someone starts or is typing:
+
+```xml
+<message id="[GUID]" type="groupchat" xmlns="kik:groups" from="[TYPING_USER_JID]@talk.kik.com" to="[BOT_JID]@talk.kik.com">
+	<pb/>
+	<kik timestamp="1510911793198" push="false" app="chat" qos="false" hop="true"/>
+	<is-typing val="true"/>
+	<g jid="[GROUP_JID]@groups.kik.com"/><!-- the group the user is typing in -->
+</message>
+```
+
+When someone stops typing:
+
+```xml
+<message id="[GUID]" type="groupchat" xmlns="kik:groups" from="[TYPING_USER_JID]@talk.kik.com" to="[BOT_JID]@talk.kik.com">
+	<pb/>
+	<kik timestamp="1510911793414" push="false" app="chat" qos="false" hop="true"/>
+	<is-typing val="false"/>
+	<g jid="[GROUP_JID]@groups.kik.com"/>
+</message>
+```
+
 Receiving an image taken with the kik camera in a group chat:
+
 ```xml
 <message from="[USER_JID]@talk.kik.com" cts="1511197075873" to="[BOT_JID]@talk.kik.com" id="[GUID]" xmlns="kik:groups" type="groupchat">
 	<pb/>
@@ -178,7 +184,9 @@ Receiving an image taken with the kik camera in a group chat:
 	</content><g jid="[GROUP_JID]@groups.kik.com"/>
 </message>
 ```
+
 Receiving a gallery image in a group chat:
+
 ```xml
 <message from="[USER_JID]@talk.kik.com" cts="1511197087988" to="[BOT_JID]@talk.kik.com" id="[GUID]" xmlns="kik:groups" type="groupchat">
 	<pb/>
@@ -208,57 +216,8 @@ Receiving a gallery image in a group chat:
 ```
 _Note: the image urls can be opened in a browser without further authentication_
 
-Removing a friend using their JabberID:
-```xml
-<iq type="set" id="[GUID]">
-	<query xmlns="kik:iq:friend">
-		<remove jid="[FRIEND_JID]" />
-	</query>
-</iq>
-```
-Response:
-```xml
-<iq to="[BOT_JID]" id="[GUID_FROM_REQUEST]" type="result">
-	<query status="ok" xmlns="kik:iq:friend"/>
-</iq>
-```
-_According to the code the request is succesfull if `status` is equal to `ok`, otherwise it has failed._
-
-Request to make another member an admin:
-```xml
-<iq type="set" id="[GUID]">
-	<query xmlns="kik:groups:admin">
-		<g jid="[GROUP_JID]">
-			<m a="1">[USER_JID]</m>
-		</g>
-	</query>
-</iq>
-```
-Response when the bot is an admin and the target user is in the group:
-```xml
-<iq to="[BOT_JID]" type="result" id="[GUID]">
-	<query xmlns="kik:groups:admin"/>
-</iq>
-```
-_The request also succeeds if the user is already an admin_
-
-Response when the bot is not an admin:
-```xml
-<iq to="[BOT_JID]" type="error" id="[GUID]">
-	<query xmlns="kik:groups:admin"><!-- the server echo's back the request as well -->
-		<g jid="[GROUP_JID]">
-			<m a="1">[TARGET_USER_JID]</m>
-		</g>
-	</query>
-	<error type="modify" code="400">
-		<bad-request xmlns="urn:ietf:params:xml:ns:xmpp-stanzas"/>
-		<not-admin/>
-	</error>
-</iq>
-```
-_According to the code the request has succeded if one of the following nodes are *not* present in the response before reaching the closing `</iq>`:_ `<not-authorized/>` (_The bot is not authorized_), `<not-member/>` _(The target member is not in the group)_, `<bad-request/>`
-
 Receiving a sticker (in a group chat):
+
 ```xml
 <message cts="1511347191450" id="[GUID]" xmlns="kik:groups" to="[BOT_JID]" from="[USER_JID]" type="groupchat">
 	<pb/>
@@ -309,6 +268,7 @@ Receiving a sticker (in a group chat):
 ```
 
 Receiving a message from a bot with an embedded keyboard (reply label below the message bubble):
+
 ```xml
 <!-- someone summoning the bot-->
 <message cts="1511347420147" id="[GUID]" xmlns="kik:groups" to="[YOUR_BOT_JID]" from="[USER_JID]" type="groupchat">
@@ -339,15 +299,29 @@ Receiving a message from a bot with an embedded keyboard (reply label below the 
 </message>
 ```
 
-**Events added by [Jaapp](https://github.com/Jaapp-):**
+When someone leaves a (public) group your bot is a member of:
 
-Demote (remove admin privileges from) someone:
+```xml
+<message type="groupchat" xmlns="jabber:client" id="[GUID]" from="[NUMBERS]_g@groups.kik.com" to="[BOT_JID]@talk.kik.com"><!-- JID of group -->
+	<kik timestamp="1510911460608" push="false" app="all" qos="true" hop="true"/>
+	<request d="false" r="false" xmlns="kik:message:receipt"/>
+	<roster/>
+	<g jid="[NUMBERS]_g@groups.kik.com"> <!-- JID of group -->
+		<l>[USER_JID]@talk.kik.com</l><!-- JID of user that left -->
+	</g>
+	<status jid="[USER_JID]@talk.kik.com">[FIRSTNAME] [LASTNAME] has left the chat</status>
+</message>
+```
+
+## Group adminship ##
+
+Add someone to group:
 
 ```xml
 <iq type="set" id="[GUID]">
     <query xmlns="kik:groups:admin">
 	<g jid="[GUID]">
-	    <m a="0">[USER_JID]@talk.kik.com</m>
+	    <m>[USER_JID]@talk.kik.com</m>
 	</g>
     </query>
 </iq>
@@ -365,19 +339,8 @@ Remove someone from group:
 </iq>
 ```
 
-Add someone to group:
-
-```xml
-<iq type="set" id="[GUID]">
-    <query xmlns="kik:groups:admin">
-	<g jid="[GUID]">
-	    <m>[USER_JID]@talk.kik.com</m>
-	</g>
-    </query>
-</iq>
-```
-
 Ban:
+
 ```xml
 <iq type="set" id="[GUID]">
     <query xmlns="kik:groups:admin">
@@ -389,6 +352,7 @@ Ban:
 ```
 
 Unban:
+
 ```xml
 <iq type="set" id="[GUID]">
     <query xmlns="kik:groups:admin">
@@ -400,6 +364,83 @@ Unban:
 ```
 
 _Banned members are listed with \<b\>[JID]\</b\> instead of \<m\>._
+
+When someone makes you admin:
+
+```xml
+<message type="groupchat" to="[BOT_JID]@talk.kik.com" xmlns="jabber:client" id="[GUID]" from="[GROUP_JID]@groups.kik.com">
+	<kik hop="true" push="false" app="all" qos="true" timestamp="1511180642944"/>
+	<request d="false" r="false" xmlns="kik:message:receipt"/>
+	<roster/>
+	<g jid="[GROUP_JID]@groups.kik.com"/>
+	<sysmsg xmlns="kik:msg:info">You have been promoted to admin by [ADMIN_FIRSTNAME] [ADMIN_LASTNAME]</sysmsg>
+</message>
+```
+
+When the owner of a group removes your adminship:
+
+```xml
+<message type="groupchat" to="[BOT_JID]@talk.kik.com" xmlns="jabber:client" id="[GUID]" from="[GROUP_JID]@groups.kik.com">
+	<kik hop="true" push="false" app="all" qos="true" timestamp="1511180665857"/>
+	<request d="false" r="false" xmlns="kik:message:receipt"/>
+	<roster/>
+	<g jid="[GROUP_JID]@groups.kik.com"/>
+	<sysmsg xmlns="kik:msg:info">Your admin status has been removed by [ADMIN_FIRSTNAME] [ADMIN_LASTNAME]</sysmsg>
+</message>
+```
+
+Request to make another member an admin:
+
+```xml
+<iq type="set" id="[GUID]">
+	<query xmlns="kik:groups:admin">
+		<g jid="[GROUP_JID]">
+			<m a="1">[USER_JID]</m>
+		</g>
+	</query>
+</iq>
+
+```
+
+Response when the bot is an admin and the target user is in the group:
+
+```xml
+<iq to="[BOT_JID]" type="result" id="[GUID]">
+	<query xmlns="kik:groups:admin"/>
+</iq>
+```
+_The request also succeeds if the user is already an admin_
+
+Response when the bot is not an admin:
+
+```xml
+<iq to="[BOT_JID]" type="error" id="[GUID]">
+	<query xmlns="kik:groups:admin"><!-- the server echo's back the request as well -->
+		<g jid="[GROUP_JID]">
+			<m a="1">[TARGET_USER_JID]</m>
+		</g>
+	</query>
+	<error type="modify" code="400">
+		<bad-request xmlns="urn:ietf:params:xml:ns:xmpp-stanzas"/>
+		<not-admin/>
+	</error>
+</iq>
+```
+_According to the code the request has succeded if one of the following nodes are *not* present in the response before reaching the closing `</iq>`:_ `<not-authorized/>` (_The bot is not authorized_), `<not-member/>` _(The target member is not in the group)_, `<bad-request/>`
+
+Request to remove admin privileges from (demote) someone:
+
+```xml
+<iq type="set" id="[GUID]">
+    <query xmlns="kik:groups:admin">
+	<g jid="[GUID]">
+	    <m a="0">[USER_JID]@talk.kik.com</m>
+	</g>
+    </query>
+</iq>
+```
+
+## Registration ##
 
 Validating first/last name when registering:
 ```xml
@@ -430,7 +471,7 @@ Validating username:
     </query>
 </iq>
 ````
-Response validating username:
+Response for validating username:
 
 ```xml
 <iq id="[GUID]" type="result">
@@ -441,6 +482,7 @@ Response validating username:
 ```
 
 Registering an account without captcha:
+
 ```xml
 <iq type="set" id="[GUID]">
     <query xmlns="jabber:iq:register">
@@ -503,6 +545,7 @@ Response for registering an account without captcha:
 ```
 
 Registering an account with filled-in captcha:
+
 ```xml
 <iq type="set" id="[GUID]">
     <query xmlns="jabber:iq:register">
@@ -533,6 +576,7 @@ Registering an account with filled-in captcha:
 ```
 
 Response for registering an account with captcha:
+
 ```xml
 <iq id="[GUID]" type="result">
     <query xmlns="jabber:iq:register">
