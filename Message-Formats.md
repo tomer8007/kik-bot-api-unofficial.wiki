@@ -452,7 +452,7 @@ Validating first/last name when registering:
 </iq>
 ```
 
-Response for validating first/alst name:
+Response for validating first/last name:
 ```xml
 <iq id="[GUID]" type="result">
     <query xmlns="kik:iq:check-unique">
