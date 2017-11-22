@@ -258,21 +258,90 @@ Response when the bot is not an admin:
 ```
 _According to the code the request has succeded if one of the following nodes are *not* present in the response before reaching the closing `</iq>`:_ `<not-authorized/>` (_The bot is not authorized_), `<not-member/>` _(The target member is not in the group)_, `<bad-request/>`
 
-**Events added by [Jaapp](https://github.com/Jaapp-):**
-
-Promote someone to admin:
-
+Receiving a sticker (in a group chat):
 ```xml
-<iq type="set" id="[GUID]">
-    <query xmlns="kik:groups:admin">
-	<g jid="[GUID]">
-	    <m a="1">[USER_JID]@talk.kik.com</m>
-	</g>
-    </query>
-</iq>
+<message cts="1511347191450" id="[GUID]" xmlns="kik:groups" to="[BOT_JID]" from="[USER_JID]" type="groupchat">
+	<pb/>
+	<kik qos="true" hop="true" timestamp="1511347191450" app="chat" push="true"/>
+	<request d="true" r="true" xmlns="kik:message:receipt"/>
+	<content v="2" app-id="com.kik.ext.stickers" id="dbffd5eb-3f4d-43d8-b240-2ad0379e9ec1">
+		<strings>
+			<app-name>Stickers</app-name>
+			<attribution/>
+			<layout>photo</layout>
+			<video-should-loop>false</video-should-loop>
+			<video-should-autoplay>false</video-should-autoplay>
+			<disallow-save>false</disallow-save>
+			<video-should-be-muted>false</video-should-be-muted>
+			<title/>
+			<text/>
+			<allow-forward>false</allow-forward>
+		</strings>
+		<extras>
+			<item>
+				<key>sticker_pack_id</key>
+				<val>cosmocat</val>
+			</item>
+			<item>
+				<key>sticker_url</key>
+				<val>https://cdn.kik.com/stickersv2/packs/cosmocat/05.png</val>
+			</item>
+			<item>
+				<key>sticker_id</key>
+				<val>5946604915261440</val>
+			</item>
+			<item>
+				<key>sticker_source</key>
+				<val>Pack</val>
+			</item>
+		</extras>
+		<hashes/>
+		<images>
+			<png-preview>BASE64_BLOB</png-preview>
+		</images>
+		<uris>
+			<uri platform="com.kik.ext.stickers">https://stickers.kik.com/</uri>
+			<uri platform="cards">https://stickers.kik.com/</uri>
+		</uris>
+	</content>
+	<g jid="[GROUP_JID]"/>
+</message>
 ```
 
-Demote:
+Receiving a message from a bot with an embedded keyboard (reply label below the message bubble):
+```xml
+<!-- someone summoning the bot-->
+<message cts="1511347420147" id="[GUID]" xmlns="kik:groups" to="[YOUR_BOT_JID]" from="[USER_JID]" type="groupchat">
+	<body>@whoslurking Who's lurking? (10 secs)</body>
+	<mention>
+		<bot>whoslurking_ii6@talk.kik.com</bot>
+	</mention>
+	<pb>[BASE64_BLOB]</pb>
+	<preview>@whoslurki...</preview>
+	<kik qos="true" hop="true" timestamp="1511347420147" app="chat" push="true"/>
+	<request d="true" r="true" xmlns="kik:message:receipt"/>
+	<g jid="[GROUP_JID]"/>
+</message>
+<!-- bot reply -->
+<message cts="1511347420713" id="[GUID]" xmlns="jabber:client" to="[YOUR_BOT_JID]" from="whoslurking_ii6@talk.kik.com" type="groupchat">
+	<kik qos="true" hop="true" timestamp="1511347420713" app="chat" push="true"/>
+	<request d="true" r="true" xmlns="kik:message:receipt"/>
+	<body>Calculating who's lurking... please click get results in a 10 seconds!</body>
+	<g jid="[GROUP_JID]"/>
+	<pb>BASE64_BLOB</pb>
+	<suggested-responses hidden="false">
+		<text>Who&apos;s lurking? (10 secs)</text>
+		<text>Who&apos;s lurking? (30 secs)</text>
+		<text>Who&apos;s lurking? (60 secs)</text>
+		<text>Get results</text>
+		<text>Help</text>
+	</suggested-responses>
+</message>
+```
+
+**Events added by [Jaapp](https://github.com/Jaapp-):**
+
+Demote (remove admin privileges from) someone:
 
 ```xml
 <iq type="set" id="[GUID]">
