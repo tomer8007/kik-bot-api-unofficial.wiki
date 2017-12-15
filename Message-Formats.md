@@ -313,6 +313,72 @@ When someone leaves a (public) group your bot is a member of:
 </message>
 ```
 
+## History Retrieval ##
+
+These are the messages for obtaining history. It happens in a loop.
+
+1. This request is sent
+```xml
+<iq type="set" id="[GUID]" cts="1513349802685">
+    <query xmlns="kik:iq:QoS">
+	<msg-acks />
+	<history attach="true" />
+    </query>
+</iq>
+```
+
+2. Within the "history" tag regular messages are sent with "msg" tags (those are "message" tags in our current parsing code).
+```xml
+<iq type="result" id="[GUID]" from="warehouse@talk.kik.com" to="[USER_JID]@talk.kik.com/...">
+    <query xmlns="kik:iq:QoS">
+	<history more="1" attach="true">
+	    <msg type="receipt" id="[MESSAGE_ID]" from="lemagedurage_52o@talk.kik.com">
+		<kik app="chat" push="false" timestamp="1511036055842" qos="true"/>
+		<receipt type="read" xmlns="kik:message:receipt">
+		    <msgid id="[MESSAGE_ID]"/>
+		</receipt>
+	    </msg>
+	    <msg type="chat" id="[GUID]" from="[USER_JID]@talk.kik.com">
+		<body>Hi</body>
+		<pb/>
+		<preview>Hi</preview>
+		<kik app="chat" push="true" timestamp="1511036150972" qos="true"/>
+		<request d="true" xmlns="kik:message:receipt" r="true"/>
+		<ri/>
+	    </msg>
+	    <msg type="groupchat" id="[GUID]" from="[USER_JID]@talk.kik.com">
+		<body>Uhh</body>
+		<pb/>
+		<preview>Uhh</preview>
+		<kik app="chat" push="true" timestamp="1511036907685" qos="true"/>
+		<request d="true" xmlns="kik:message:receipt" r="true"/>
+		<ri/>
+		<g jid="[GROUP_JID]_g@groups.kik.com"/>
+	    </msg>
+	</history>
+	<polling interval="60"/>
+    </query>
+</iq>
+```
+3. When calling the first request again, the same response is sent. To get the next chunk of history, acks are sent for each message of the last chunk, along with the new history request.
+```xml
+<iq type="set" id="[GUID]" cts="1513349804653">
+    <query xmlns="kik:iq:QoS">
+	<msg-acks>
+	    <sender jid="[USER_JID]@talk.kik.com">
+		<ack-id receipt="false">[MESSAGE_ID]</ack-id>
+		<ack-id receipt="true">[MESSAGE_ID]</ack-id>
+	    </sender>
+	    <sender jid="[USER_JID]@talk.kik.com"  g="[GROUP_JID]_g@groups.kik.com">
+		<ack-id receipt="false">[MESSAGE_ID]</ack-id>
+		<ack-id receipt="true">[MESSAGE_ID]</ack-id>
+	    </sender>
+	</msg-acks>
+	<history attach="true" />
+    </query>
+</iq>
+```
+
 ## Group adminship ##
 
 Add someone to group:
