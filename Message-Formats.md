@@ -1,4 +1,4 @@
-The following message formats are example of how kik's language (or XMPP elements) actually look like.
+The following message formats are examples of how kik's language (or XMPP elements) actually look like.
 
 This page is useful when you want to support a type of event which is not implemented yet by the API, or if you just want to have an idea of what certain events look like in XMPP. Note that some of these message types are known but not necessarily parsed (implemented) yet
 
