@@ -2,7 +2,7 @@ The following message formats are examples of how kik's language (or XMPP elemen
 
 This page is useful when you just want to have an idea of what certain events look like in XMPP, or you want to support a type of event which is not implemented yet by the API.
 
-**The following events were added by [maritaria](https://github.com/maritaria)** and [Jaapp](https://github.com/Jaapp-).
+The following events were added by: [maritaria](https://github.com/maritaria), [Jaapp](https://github.com/Jaapp-), [LynxKik](https://github.com/LynxKik).
 
 ## General ##
 
@@ -382,13 +382,14 @@ These are the messages for obtaining history. It happens in a loop.
 
 ## Group adminship ##
 
-Add someone to group:
+Add people to a group:
 
 ```xml
 <iq type="set" id="[GUID]">
     <query xmlns="kik:groups:admin">
 	<g jid="[GUID]">
-	    <m>[USER_JID]@talk.kik.com</m>
+	    <m>[USER_JID_1]@talk.kik.com</m>
+            <m>[USER_JID_2]@talk.kik.com</m>
 	</g>
     </query>
 </iq>
@@ -401,6 +402,17 @@ Remove someone from group:
     <query xmlns="kik:groups:admin">
 	<g jid="[GUID]">
 	    <m r="1">[USER_JID]@talk.kik.com</m>
+	</g>
+    </query>
+</iq>
+```
+Change the group name:
+
+```xml
+<iq type="set" id="[GUID]">
+    <query xmlns="kik:groups:admin">
+	<g jid="[GUID]">
+	    <n>[GROUPNAME]</n>
 	</g>
     </query>
 </iq>
