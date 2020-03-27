@@ -2,7 +2,7 @@ The following message formats are examples of how kik's language (or XMPP elemen
 
 This page is useful when you just want to have an idea of what certain events look like in XMPP, or you want to support a type of event which is not implemented yet by the API.
 
-The following events were added by: [maritaria](https://github.com/maritaria), [Jaapp](https://github.com/Jaapp-), [LynxKik](https://github.com/LynxKik).
+The following events were contributed by: [maritaria](https://github.com/maritaria), [Jaapp](https://github.com/Jaapp-), [LynxKik](https://github.com/LynxKik).
 
 ## General ##
 
